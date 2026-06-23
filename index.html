@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vocal — Push-to-talk dictation for macOS</title>
+<meta name="description" content="Vocal is a local push-to-talk dictation app for macOS. Hold a key, speak, release — your audio never leaves your Mac." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <span class="brand__name">VOCAL</span>
+        <span class="brand__sub">for macOS</span>
+      </div>
+      <nav class="site-nav">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#install" class="btn-pill">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__glow"></div>
+    <div class="hero__inner">
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        Push-to-talk dictation for macOS
+      </div>
+      <h1 class="hero__headline">TALK.<br>IT&nbsp;TYPES.</h1>
+      <p class="hero__lede">
+        Hold a key, speak, release. Vocal transcribes on-device with NVIDIA Parakeet and pastes straight into whatever you're typing.
+        <span class="em">Your audio never leaves your Mac.</span>
+      </p>
+
+      <div class="terminal-card">
+        <div class="terminal-card__head">
+          <span class="terminal-card__title">Paste into Claude&nbsp;Code</span>
+          <span class="dots"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></span>
+        </div>
+        <pre id="heroPrompt">install https://github.com/Batmanfi/vocal
+
+Set it up for me end to end — check my Mac qualifies, install Xcode tools if needed, run the installer, and launch it.</pre>
+        <button class="copy-btn" id="copyHeroBtn" type="button">Copy prompt</button>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill">100% local</span>
+        <span class="pill">Apple Silicon</span>
+        <span class="pill">MIT open source</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section__inner">
+      <div class="section-head">
+        <span class="eyebrow-label">01 / How it works</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-card__top">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2.5" y="6" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 10h0M9.5 10h0M13 10h0M16.5 10h0M6 13.5h0M9.5 13.5h0M13 13.5h0M16.5 13.5h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 17h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="step-num">1</span>
+          </div>
+          <h3>Hold Right&nbsp;⌥</h3>
+          <p>Press and hold your shortcut — Right Option by default, fully rebindable — to start recording. A live waveform confirms Vocal is listening.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-card__top">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 11v1a7 7 0 0 0 14 0v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M12 19v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="step-num">2</span>
+          </div>
+          <h3>Speak</h3>
+          <p>While you talk, Vocal transcribes on-device using NVIDIA Parakeet running on Apple MLX — no network call, no cloud round-trip.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-card__top">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="3.5" width="9" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9 3.5V2.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M15.5 8.5 19 12l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 12h-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="step-num">3</span>
+          </div>
+          <h3>Release</h3>
+          <p>Let go and the text pastes straight into whatever's focused. Prefer hands-free? Switch to toggle mode and talk as long as you like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-band">
+    <div class="privacy-band__glow"></div>
+    <div class="privacy-band__inner">
+      <h2>NOTHING LEAVES<br>YOUR&nbsp;MAC</h2>
+      <p>Transcription happens entirely on-device. Vocal downloads its speech model once (~2.3&nbsp;GB) on first launch, then runs fully offline forever after. Because it's built from source on your own machine, there's no &ldquo;unidentified developer&rdquo; Gatekeeper warning and no Apple notarization required.</p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section__inner">
+      <div class="section-head">
+        <span class="eyebrow-label">02 / Features</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 7.5V12l3.2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-card__body">
+            <h3>Searchable history</h3>
+            <p>Every transcript is saved to <span class="mono-inline">~/.config/vocal</span> — search it, or double-click any entry to copy it back to your clipboard.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="9" width="18" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 9V7a5 5 0 0 1 10 0v2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 12.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="feature-card__body">
+            <h3>Your shortcut, your way</h3>
+            <p>Bind Vocal to any key combination, and choose hold-to-talk or a toggle for continuous, hands-free dictation.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6v12M8 9v6M12 6v12M16 9v6M20 6v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="feature-card__body">
+            <h3>Spoken numbers → digits</h3>
+            <p>Say &ldquo;one hundred twenty three&rdquo; and Vocal types <span class="mono-inline">123</span>. Spell out single digits to get phone numbers right.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 12h2.5l1.5-6 3 12 2-9 1.5 3h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-card__body">
+            <h3>Recording window</h3>
+            <p>A floating waveform shows you're live. Choose Classic, Mini, or hide it entirely and watch the menu bar instead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="requirements">
+    <div class="section__inner">
+      <div class="section-head">
+        <span class="eyebrow-label">03 / Requirements</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="req-grid">
+        <div class="req-row">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="req-label">Chip</span>
+          <span class="req-value">Apple Silicon (M1 or newer)</span>
+        </div>
+
+        <div class="req-row">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="4.5" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8.5 20h7M12 16.5V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="req-label">OS</span>
+          <span class="req-value">macOS 13 Ventura or newer</span>
+        </div>
+
+        <div class="req-row">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14.5 6.5a3 3 0 1 0-4.2 4.2L4 17l1.2 1.2 1.6-1.6L8 18l1.4-1.4-1.2-1.2 1.6-1.6 1.2 1.2L12.4 13.6l-1.2-1.2 4.2-4.2a3 3 0 0 0-.9-1.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="req-label">Build</span>
+          <span class="req-value">Xcode command-line tools</span>
+        </div>
+      </div>
+
+      <p class="req-note">No Python, Homebrew, or virtualenv to manage — the installer embeds its own relocatable Python and the speech-recognition stack inside the app bundle.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="install__glow"></div>
+    <div class="install__inner">
+      <h2>HAND IT TO<br>CLAUDE&nbsp;CODE</h2>
+      <p>Copy this prompt into Claude Code and it'll handle the full automated setup — checking your Mac, installing Xcode tools if needed, building, and launching Vocal. It stops and shows you the exact error if anything fails.</p>
+
+      <div class="prompt-card">
+        <div class="prompt-card__head">
+          <span class="prompt-card__title">Prompt for Claude&nbsp;Code</span>
+          <span class="dots"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></span>
+        </div>
+        <pre id="fullPrompt">Install Vocal, a local push-to-talk dictation app for macOS, from this repo:
+https://github.com/Batmanfi/vocal
+
+Please do the full setup for me, end to end:
+
+1. Check my Mac qualifies: Apple Silicon (M1 or newer) and macOS 13 (Ventura) or later. If it's an Intel Mac, stop and tell me it isn't supported.
+2. Make sure the Xcode command-line tools are installed (xcode-select -p); if they're missing, run xcode-select --install and wait for it to finish.
+3. Clone the repo and run its installer at script/install.sh. This builds the native app, embeds its own Python and the speech-recognition engine inside the app bundle, signs it, and installs it to /Applications.
+4. When it finishes, confirm Vocal.app is in /Applications and launch it.
+
+If any step fails, show me the exact error and how to fix it before moving on.</pre>
+        <div class="prompt-card__actions">
+          <button class="copy-btn" id="copyFullBtn" type="button">Copy the prompt</button>
+          <a class="btn-outline" href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener">View on GitHub&nbsp;↗</a>
+        </div>
+      </div>
+
+      <p class="install-note">After installing, open Vocal any time from Spotlight (⌘Space → &ldquo;Vocal&rdquo;). It will ask for Microphone, Input Monitoring, and Accessibility so it can record and paste at your cursor.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-brand">
+        <span class="footer-brand__name">VOCAL</span>
+        <span class="footer-brand__meta">MIT © KB</span>
+      </div>
+      <div class="footer-credit">Transcription by NVIDIA&nbsp;Parakeet on parakeet-mlx + Apple&nbsp;MLX</div>
+      <a class="footer-link" href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener">github.com/Batmanfi/vocal&nbsp;↗</a>
+    </div>
+  </footer>
+
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
