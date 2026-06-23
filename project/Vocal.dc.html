@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Geist Pixel Square';
+    src: url('./GeistPixel-Square.woff2') format('woff2');
+    font-display: swap;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #07070b; }
+  ::selection { background: #2a4dff; color: #fff; }
+  @keyframes vocalRise {
+    0% { transform: translateY(10px); opacity: 0.55; }
+    50% { transform: translateY(-6px); opacity: 0.9; }
+    100% { transform: translateY(10px); opacity: 0.55; }
+  }
+  @keyframes vocalPulse {
+    0%,100% { opacity: 0.5; }
+    50% { opacity: 0.95; }
+  }
+</style>
+</helmet>
+<div style="--accent: {{accent}}; --head-font: {{headFont}}; --glow-op: {{glow}}; background:#07070b; color:#f4f5f8; font-family:'Geist', -apple-system, sans-serif; min-height:100vh; overflow-x:hidden;">
+
+  <header style="position:sticky; top:0; z-index:60; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(7,7,11,0.74); border-bottom:1px solid rgba(255,255,255,0.07);">
+    <div style="max-width:1180px; margin:0 auto; padding:15px 28px; display:flex; align-items:baseline; justify-content:space-between; gap:24px;">
+      <div style="display:flex; align-items:baseline; gap:11px;">
+        <span style="font-family:'Geist Pixel Square', monospace; font-size:19px; color:#f4f5f8; letter-spacing:0.06em;">VOCAL</span>
+        <span style="font-size:12.5px; color:#7e808d; letter-spacing:-0.01em;">for&nbsp;macOS</span>
+      </div>
+      <nav style="display:flex; align-items:center; gap:26px; font-size:14px; letter-spacing:-0.01em;">
+        <a href="#how" style="color:#b6b8c2; text-decoration:none;" style-hover="color:#fff;">How it works</a>
+        <a href="#features" style="color:#b6b8c2; text-decoration:none;" style-hover="color:#fff;">Features</a>
+        <a href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener" style="color:#b6b8c2; text-decoration:none;" style-hover="color:#fff;">GitHub&nbsp;↗</a>
+        <a href="#install" style="display:inline-flex; align-items:center; gap:7px; background:var(--accent,#2a4dff); color:#fff; text-decoration:none; padding:8px 16px; border-radius:9px; font-weight:600; font-size:13.5px; box-shadow:0 6px 22px rgba(42,77,255,0.4);" style-hover="filter:brightness(1.1);">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <section style="position:relative; overflow:hidden;">
+    <div style="position:absolute; inset:0; opacity:var(--glow-op,1); pointer-events:none; background: radial-gradient(58% 46% at 74% 30%, rgba(42,77,255,0.40), transparent 72%), radial-gradient(34% 52% at 80% 86%, rgba(255,138,50,0.16), transparent 72%), radial-gradient(50% 40% at 18% 8%, rgba(42,77,255,0.12), transparent 70%);"></div>
+    <div style="max-width:760px; margin:0 auto; padding:88px 28px 80px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; z-index:2;">
+
+      <div style="display:inline-flex; align-items:center; gap:9px; font-family:'Geist Mono', monospace; font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent,#2a4dff); margin-bottom:26px;">
+        <span style="width:6px; height:6px; border-radius:50%; background:var(--accent,#2a4dff); box-shadow:0 0 10px var(--accent,#2a4dff); animation:vocalPulse 2.4s ease-in-out infinite;"></span>
+        Push-to-talk dictation for macOS
+      </div>
+      <h1 style="font-family:var(--head-font,'Geist Pixel Square','Geist',sans-serif); font-size:clamp(56px, 8vw, 108px); line-height:0.94; letter-spacing:0.01em; margin:0 0 28px; color:#f6f7fa;">TALK.<br>IT&nbsp;TYPES.</h1>
+      <p style="font-size:19px; line-height:1.55; letter-spacing:-0.012em; color:#b3b5c0; max-width:500px; margin:0 0 36px; text-wrap:pretty;">Hold a key, speak, release. Vocal transcribes on-device with NVIDIA Parakeet and pastes the text right at your cursor. <span style="color:#e7e8ee;">Your audio never leaves your Mac.</span></p>
+
+      <div style="width:100%; max-width:520px; background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.10); border-radius:16px; padding:16px 16px 14px; box-shadow:0 24px 60px rgba(0,0,0,0.45);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:11px; padding:0 2px;">
+          <span style="font-family:'Geist Mono', monospace; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:#7e808d;">Paste into Claude&nbsp;Code</span>
+          <span style="display:flex; gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#ff5f57;"></span><span style="width:9px;height:9px;border-radius:50%;background:#febc2e;"></span><span style="width:9px;height:9px;border-radius:50%;background:#28c840;"></span></span>
+        </div>
+        <pre ref="{{heroRef}}" style="margin:0; font-family:'Geist Mono', monospace; font-size:13px; line-height:1.6; color:#d6d8e0; white-space:pre-wrap; word-break:break-word; background:rgba(0,0,0,0.32); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:14px 15px; text-align:left;">install https://github.com/Batmanfi/vocal
+
+Set it up for me end to end — check my Mac qualifies, install Xcode tools if needed, run the installer, and launch it.</pre>
+        <button onClick="{{copyHero}}" style="margin-top:11px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--accent,#2a4dff); color:#fff; border:none; cursor:pointer; padding:12px 16px; border-radius:10px; font-family:'Geist',sans-serif; font-weight:600; font-size:14px; box-shadow:0 8px 26px rgba(42,77,255,0.42);" style-hover="filter:brightness(1.1);">{{copyHeroLabel}}</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:24px;">
+        <span style="font-size:12.5px; color:#9a9ca8; border:1px solid rgba(255,255,255,0.10); border-radius:999px; padding:6px 13px;">100% local</span>
+        <span style="font-size:12.5px; color:#9a9ca8; border:1px solid rgba(255,255,255,0.10); border-radius:999px; padding:6px 13px;">Apple Silicon</span>
+        <span style="font-size:12.5px; color:#9a9ca8; border:1px solid rgba(255,255,255,0.10); border-radius:999px; padding:6px 13px;">MIT open source</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="how" style="max-width:1180px; margin:0 auto; padding:40px 28px 64px;">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:34px;">
+      <span style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#2a4dff);">01 / How it works</span>
+      <div style="flex:1; height:1px; background:rgba(255,255,255,0.09);"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <div style="position:relative; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:28px 24px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+          <div style="width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 9.5h0M9.5 9.5h0M13 9.5h0M16.5 9.5h0M6 13h0M16.5 13h0M8.5 16h7"/></svg>
+          </div>
+          <span style="font-family:'Geist Pixel Square',monospace; font-size:26px; color:rgba(255,255,255,0.16);">1</span>
+        </div>
+        <h3 style="font-size:18px; font-weight:600; letter-spacing:-0.02em; margin:0 0 9px;">Hold Right&nbsp;⌥</h3>
+        <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">Press and hold your shortcut — Right Option by default, or rebind it to any key. A live waveform appears.</p>
+      </div>
+      <div style="position:relative; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:28px 24px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+          <div style="width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>
+          </div>
+          <span style="font-family:'Geist Pixel Square',monospace; font-size:26px; color:rgba(255,255,255,0.16);">2</span>
+        </div>
+        <h3 style="font-size:18px; font-weight:600; letter-spacing:-0.02em; margin:0 0 9px;">Speak</h3>
+        <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">Say what you want written. Everything is transcribed on-device with NVIDIA Parakeet running on Apple&nbsp;MLX.</p>
+      </div>
+      <div style="position:relative; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:28px 24px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+          <div style="width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H8.5A2.5 2.5 0 0 0 6 6.5v11A2.5 2.5 0 0 0 8.5 20H10M14 4h1.5A2.5 2.5 0 0 1 18 6.5v3M12 3v18"/><path d="M15 14l2.2 6 1.4-2.6 2.6-1.4z"/></svg>
+          </div>
+          <span style="font-family:'Geist Pixel Square',monospace; font-size:26px; color:rgba(255,255,255,0.16);">3</span>
+        </div>
+        <h3 style="font-size:18px; font-weight:600; letter-spacing:-0.02em; margin:0 0 9px;">Release</h3>
+        <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">Let go and the text pastes straight into the focused app. Prefer hands-free? Toggle mode records until you stop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div style="position:absolute; inset:0; opacity:var(--glow-op,1); pointer-events:none; background:radial-gradient(60% 100% at 50% 120%, rgba(42,77,255,0.20), transparent 70%);"></div>
+    <div style="max-width:920px; margin:0 auto; padding:66px 28px; text-align:center; position:relative; z-index:2;">
+      <h2 style="font-family:var(--head-font,'Geist Pixel Square','Geist',sans-serif); font-size:clamp(30px,4.4vw,52px); line-height:1.04; letter-spacing:0.01em; margin:0 0 20px;">NOTHING LEAVES<br>YOUR&nbsp;MAC</h2>
+      <p style="font-size:17.5px; line-height:1.6; color:#aeb0bb; max-width:620px; margin:0 auto; text-wrap:pretty;">Audio is transcribed entirely on-device. First launch downloads the ~2.3&nbsp;GB speech model once, then Vocal runs fully offline. Because you build it from source on your own machine, there's no Gatekeeper &ldquo;unidentified developer&rdquo; warning and no Apple notarization required.</p>
+    </div>
+  </section>
+
+  <section id="features" style="max-width:1180px; margin:0 auto; padding:64px 28px 56px;">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:34px;">
+      <span style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#2a4dff);">02 / Features</span>
+      <div style="flex:1; height:1px; background:rgba(255,255,255,0.09);"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div style="display:flex; gap:18px; align-items:flex-start; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:26px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="flex:none; width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v3.5h3.5"/><path d="M12 8v4.2l3 1.8"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size:18.5px; font-weight:600; letter-spacing:-0.02em; margin:0 0 8px;">Searchable history</h3>
+          <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">Every transcription is kept locally in <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#c4c6d0;">~/.config/vocal</span>. Search past entries and double-click any one to put it back on the clipboard.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:26px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="flex:none; width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V5.5A2.5 2.5 0 1 0 6.5 8H9zm0 0v10m0-10h6m-6 10v1.5A2.5 2.5 0 1 1 6.5 16H9zm6 1V8m0 9v1.5A2.5 2.5 0 1 0 17.5 16H15zm0-9V5.5A2.5 2.5 0 1 1 17.5 8H15z"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size:18.5px; font-weight:600; letter-spacing:-0.02em; margin:0 0 8px;">Your shortcut, your way</h3>
+          <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">Bind push-to-talk to any key combo or a single modifier. Choose hold-to-talk or a toggle/continuous mode that records until you press again.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:26px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="flex:none; width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L7 20M17 4l-2 16M4.5 9h15M3.5 15h15"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size:18.5px; font-weight:600; letter-spacing:-0.02em; margin:0 0 8px;">Spoken numbers → digits</h3>
+          <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">&ldquo;one hundred twenty three&rdquo; becomes <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#c4c6d0;">123</span>. Single digits concatenate, so phone numbers come out clean.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:18px; align-items:flex-start; border:1px solid rgba(255,255,255,0.09); border-radius:18px; padding:26px 26px; background:linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008)); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;" style-hover="transform:translateY(-4px); border-color:rgba(42,77,255,0.45); box-shadow:0 18px 44px rgba(0,0,0,0.4);">
+        <div style="flex:none; width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28); box-shadow:inset 0 0 18px rgba(42,77,255,0.18);">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2.5l2-6 4 13 3-9 1.8 5h4.7"/></svg>
+        </div>
+        <div>
+          <h3 style="font-size:18.5px; font-weight:600; letter-spacing:-0.02em; margin:0 0 8px;">Recording window</h3>
+          <p style="font-size:14.5px; line-height:1.55; color:#9fa1ad; margin:0;">A floating waveform shows while you talk. Pick Classic, Mini, or hide it entirely — and it stays in the menu bar the rest of the time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1180px; margin:0 auto; padding:8px 28px 64px;">
+    <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:30px;">
+      <span style="font-family:'Geist Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#2a4dff);">03 / Requirements</span>
+      <div style="flex:1; height:1px; background:rgba(255,255,255,0.09);"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+      <div style="display:flex; align-items:center; gap:15px; border:1px solid rgba(255,255,255,0.09); border-radius:15px; padding:20px 20px;">
+        <div style="flex:none; width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5v3M14.5 2.5v3M9.5 18.5v3M14.5 18.5v3M2.5 9.5h3M2.5 14.5h3M18.5 9.5h3M18.5 14.5h3"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#7e808d; margin-bottom:4px;">Chip</div>
+          <div style="font-size:15.5px; font-weight:600; letter-spacing:-0.02em;">Apple Silicon (M1 or newer)</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:15px; border:1px solid rgba(255,255,255,0.09); border-radius:15px; padding:20px 20px;">
+        <div style="flex:none; width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path d="M2 19.5h20"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#7e808d; margin-bottom:4px;">OS</div>
+          <div style="font-size:15.5px; font-weight:600; letter-spacing:-0.02em;">macOS 13 Ventura or newer</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:15px; border:1px solid rgba(255,255,255,0.09); border-radius:15px; padding:20px 20px;">
+        <div style="flex:none; width:42px; height:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; background:rgba(42,77,255,0.13); border:1px solid rgba(42,77,255,0.28);">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--accent,#2a4dff)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a3.5 3.5 0 0 0-4.8 4.2L4 15.4 8.6 20l5.7-5.7a3.5 3.5 0 0 0 4.2-4.8l-2.3 2.3-2-2 2.3-2.3z"/></svg>
+        </div>
+        <div>
+          <div style="font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#7e808d; margin-bottom:4px;">Build</div>
+          <div style="font-size:15.5px; font-weight:600; letter-spacing:-0.02em;">Xcode command-line tools</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:14.5px; line-height:1.55; color:#86889a; margin:18px 2px 0;">No Python, Homebrew, or virtualenv to manage — the installer embeds its own relocatable Python and the speech-recognition stack inside the app bundle.</p>
+  </section>
+
+  <section id="install" style="position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="position:absolute; inset:0; opacity:var(--glow-op,1); pointer-events:none; background:radial-gradient(50% 80% at 50% 0%, rgba(42,77,255,0.26), transparent 68%), radial-gradient(40% 60% at 70% 110%, rgba(255,138,50,0.12), transparent 70%);"></div>
+    <div style="max-width:760px; margin:0 auto; padding:72px 28px 80px; text-align:center; position:relative; z-index:2;">
+      <h2 style="font-family:var(--head-font,'Geist Pixel Square','Geist',sans-serif); font-size:clamp(28px,4vw,46px); line-height:1.06; letter-spacing:0.01em; margin:0 0 16px;">HAND IT TO<br>CLAUDE&nbsp;CODE</h2>
+      <p style="font-size:16.5px; line-height:1.55; color:#aeb0bb; max-width:540px; margin:0 auto 32px; text-wrap:pretty;">Copy this prompt and paste it into Claude Code. It does the whole setup end to end — and stops to show you the exact error if anything fails.</p>
+
+      <div style="text-align:left; background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)); border:1px solid rgba(255,255,255,0.11); border-radius:18px; padding:18px; box-shadow:0 30px 80px rgba(0,0,0,0.5);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; padding:0 2px;">
+          <span style="font-family:'Geist Mono',monospace; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:#7e808d;">Prompt for Claude&nbsp;Code</span>
+          <span style="display:flex; gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#ff5f57;"></span><span style="width:9px;height:9px;border-radius:50%;background:#febc2e;"></span><span style="width:9px;height:9px;border-radius:50%;background:#28c840;"></span></span>
+        </div>
+        <pre ref="{{fullRef}}" style="margin:0; font-family:'Geist Mono',monospace; font-size:13px; line-height:1.62; color:#d6d8e0; white-space:pre-wrap; word-break:break-word; background:rgba(0,0,0,0.34); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:18px 18px;">Install Vocal, a local push-to-talk dictation app for macOS, from this repo:
+https://github.com/Batmanfi/vocal
+
+Please do the full setup for me, end to end:
+
+1. Check my Mac qualifies: Apple Silicon (M1 or newer) and macOS 13 (Ventura) or later. If it's an Intel Mac, stop and tell me it isn't supported.
+2. Make sure the Xcode command-line tools are installed (xcode-select -p); if they're missing, run xcode-select --install and wait for it to finish.
+3. Clone the repo and run its installer at script/install.sh. This builds the native app, embeds its own Python and the speech-recognition engine inside the app bundle, signs it, and installs it to /Applications.
+4. When it finishes, confirm Vocal.app is in /Applications and launch it.
+
+If any step fails, show me the exact error and how to fix it before moving on.</pre>
+        <div style="display:flex; gap:12px; margin-top:14px; flex-wrap:wrap;">
+          <button onClick="{{copyFull}}" style="flex:1; min-width:200px; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--accent,#2a4dff); color:#fff; border:none; cursor:pointer; padding:14px 20px; border-radius:11px; font-family:'Geist',sans-serif; font-weight:600; font-size:14.5px; box-shadow:0 10px 30px rgba(42,77,255,0.42);" style-hover="filter:brightness(1.1);">{{copyFullLabel}}</button>
+          <a href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; color:#e7e8ee; text-decoration:none; padding:14px 22px; border-radius:11px; border:1px solid rgba(255,255,255,0.16); font-weight:600; font-size:14.5px;" style-hover="background:rgba(255,255,255,0.05);">View on GitHub&nbsp;↗</a>
+        </div>
+      </div>
+      <p style="font-size:13px; line-height:1.55; color:#74768a; margin:18px auto 0; max-width:540px;">After installing, open Vocal any time from Spotlight (⌘Space → &ldquo;Vocal&rdquo;). It will ask for Microphone, Input Monitoring, and Accessibility so it can record and paste at your cursor.</p>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid rgba(255,255,255,0.07);">
+    <div style="max-width:1180px; margin:0 auto; padding:34px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:baseline; gap:11px;">
+        <span style="font-family:'Geist Pixel Square',monospace; font-size:16px; letter-spacing:0.06em; color:#e7e8ee;">VOCAL</span>
+        <span style="font-size:12.5px; color:#74768a;">MIT © KB</span>
+      </div>
+      <div style="font-size:12.5px; color:#74768a; letter-spacing:-0.01em;">Transcription by NVIDIA&nbsp;Parakeet on parakeet-mlx + Apple&nbsp;MLX</div>
+      <a href="https://github.com/Batmanfi/vocal" target="_blank" rel="noopener" style="font-size:13px; color:#b6b8c2; text-decoration:none;" style-hover="color:#fff;">github.com/Batmanfi/vocal&nbsp;↗</a>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:820},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2a4dff&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;pixelHeadline&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { copied: null };
+
+  copyText(id, el) {
+    const text = el ? el.innerText : '';
+    try {
+      navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      document.body.removeChild(ta);
+    }
+    this.setState({ copied: id });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ copied: null }), 1800);
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#2a4dff';
+    const pixel = this.props.pixelHeadline ?? true;
+    const glow = (this.props.showGlow ?? true) ? '1' : '0';
+    const headFont = pixel
+      ? "'Geist Pixel Square', 'Geist', sans-serif"
+      : "'Geist', sans-serif";
+    return {
+      accent,
+      glow,
+      headFont,
+      heroRef: (el) => { this.heroEl = el; },
+      fullRef: (el) => { this.fullEl = el; },
+      copyHero: () => this.copyText('hero', this.heroEl),
+      copyFull: () => this.copyText('full', this.fullEl),
+      copyHeroLabel: this.state.copied === 'hero' ? 'Copied to clipboard' : 'Copy prompt',
+      copyFullLabel: this.state.copied === 'full' ? 'Copied to clipboard' : 'Copy the prompt',
+    };
+  }
+}
+</script>
+</body>
+</html>
